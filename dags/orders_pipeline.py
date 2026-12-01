@@ -48,7 +48,7 @@ def orders_pipeline():
         task_id="wait_for_files",
         fs_conn_id="fs_default",
         filepath=str(LANDING_DIR) + "/{{ ds }}",
-        mode="reschedule",
+        deferrable=True,
         poke_interval=60,
         timeout=60 * 60 * 6,
     )

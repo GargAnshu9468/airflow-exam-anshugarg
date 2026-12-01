@@ -20,7 +20,7 @@ def test_pipeline_settings(dagbag):
 
     assert dag.catchup is False
     assert dag.start_date.date().isoformat() == "2026-11-01"
-    assert dag.task_dict["wait_for_files"].mode == "reschedule"
+    assert dag.task_dict["wait_for_files"].deferrable is True
 
 
 def test_every_task_has_retries_and_timeout(dagbag):

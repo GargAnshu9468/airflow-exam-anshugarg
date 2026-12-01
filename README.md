@@ -19,7 +19,8 @@ setup_exam.py              creates the sample files under include/data/landing/
 
 `orders_pipeline` (daily, start 2026-11-01, catchup off)
 
-1. `wait_for_files` - FileSensor in reschedule mode waits for `include/data/landing/{{ ds }}` (6h timeout).
+1. `wait_for_files` - deferrable FileSensor waits for `include/data/landing/{{ ds }}` (6h timeout). While it
+   waits, the check runs in the triggerer, so no worker slot is used.
 2. `list_files` - lists the CSV files in that folder.
 3. `check_file` - dynamically mapped, one task per file. Rejects rows where `order_id` is missing or not a
    whole number, `customer_id` is empty or `amount` is not a number > 0. `status` is trimmed and upper-cased.
