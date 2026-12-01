@@ -90,3 +90,17 @@ docker compose exec airflow-scheduler pytest tests -q
 ```bash
 docker compose down        # add -v to also drop the database volumes
 ```
+
+## Screenshots
+
+Both DAGs after the 1-3 November backfill:
+
+![DAG list](docs/screenshots/dags_list.png)
+
+`orders_pipeline` - the three backfill runs are green, the fourth is today's scheduled run waiting in the sensor:
+
+![orders_pipeline](docs/screenshots/orders_pipeline.png)
+
+`orders_report` - triggered by the `daily_order_summary` asset:
+
+![orders_report](docs/screenshots/orders_report.png)
