@@ -22,7 +22,7 @@ def task_failed_alert(context):
 
 
 default_args = {
-    "owner": "data-eng",
+    "owner": "anshugarg",
     "retries": 2,
     "retry_delay": timedelta(minutes=2),
     "execution_timeout": timedelta(minutes=10),
